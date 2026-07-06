@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家計収支バランス シート</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-emerald-50 min-h-screen">
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <header class="text-center mb-8">
+    <h1 class="text-3xl font-bold text-emerald-800">💰 家計収支バランス シート</h1>
+    <p class="text-emerald-600 mt-2">月別収支を記録して家計を見える化</p>
+  </header>
+
+  <!-- 月選択 -->
+  <div class="bg-white rounded-2xl shadow p-4 mb-6 flex items-center gap-4">
+    <button onclick="prevMonth()" class="px-4 py-2 bg-emerald-100 text-emerald-700 rounded-lg hover:bg-emerald-200 font-bold" aria-label="前の月">◀</button>
+    <div class="flex-1 text-center">
+      <span id="month-display" class="text-xl font-bold text-emerald-800"></span>
+    </div>
+    <button onclick="nextMonth()" class="px-4 py-2 bg-emerald-100 text-emerald-700 rounded-lg hover:bg-emerald-200 font-bold" aria-label="次の月">▶</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <!-- 収入 -->
+    <div class="bg-white rounded-2xl shadow p-6">
+      <h2 class="text-lg font-bold text-emerald-700 mb-4">💵 収入</h2>
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="inc-salary">給与</label>
+          <input id="inc-salary" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400 text-right" aria-label="給与収入">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="inc-bonus">賞与</label>
+          <input id="inc-bonus" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400 text-right" aria-label="賞与">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="inc-side">副業</label>
+          <input id="inc-side" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400 text-right" aria-label="副業収入">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="inc-other">その他</label>
+          <input id="inc-other" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400 text-right" aria-label="その他収入">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t flex justify-between items-center">
+        <span class="font-bold text-gray-700">収入合計</span>
+        <span id="total-income" class="text-xl font-bold text-emerald-600">¥0</span>
+      </div>
+    </div>
+
+    <!-- 支出 -->
+    <div class="bg-white rounded-2xl shadow p-6">
+      <h2 class="text-lg font-bold text-red-600 mb-4">💸 支出</h2>
+      <div class="space-y-2">
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide">固定費</h3>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-rent">家賃</label>
+          <input id="exp-rent" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="家賃">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-insurance">保険</label>
+          <input id="exp-insurance" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="保険料">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide pt-2">変動費</h3>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-food">食費</label>
+          <input id="exp-food" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="食費">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-utility">光熱費</label>
+          <input id="exp-utility" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="光熱費">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-transport">交通費</label>
+          <input id="exp-transport" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="交通費">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-entertainment">娯楽</label>
+          <input id="exp-entertainment" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="娯楽費">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-savings">貯蓄</label>
+          <input id="exp-savings" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="貯蓄">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="w-24 text-sm text-gray-600" for="exp-other">その他</label>
+          <input id="exp-other" type="number" min="0" placeholder="0" class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-300 text-right" aria-label="その他支出">
+          <span class="text-gray-500 text-sm">円</span>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t flex justify-between items-center">
+        <span class="font-bold text-gray-700">支出合計</span>
+        <span id="total-expense" class="text-xl font-bold text-red-500">¥0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 収支サマリー -->
+  <div class="bg-white rounded-2xl shadow p-6 mb-6">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold text-gray-700">📊 当月収支</h2>
+      <div id="balance-display" class="text-3xl font-bold text-emerald-600">¥0</div>
+    </div>
+    <div class="mt-3 w-full bg-gray-200 rounded-full h-3">
+      <div id="balance-bar" class="h-3 rounded-full bg-emerald-500 transition-all duration-500" style="width:50%"></div>
+    </div>
+    <p id="balance-msg" class="text-sm text-gray-500 mt-2">収支を入力してください</p>
+    <button onclick="saveMonth()" class="mt-4 px-6 py-2 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 font-medium transition-colors" aria-label="この月のデータを保存">
+      💾 保存
+    </button>
+    <span id="save-msg" class="ml-3 text-green-600 text-sm hidden">保存しました</span>
+  </div>
+
+  <!-- 月次グラフ -->
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h2 class="text-lg font-bold text-gray-700 mb-4">📈 月次収支グラフ（過去12ヶ月）</h2>
+    <div class="overflow-x-auto">
+      <svg id="bar-chart" width="100%" height="200" role="img" aria-label="月次収支棒グラフ"></svg>
+    </div>
+    <div class="flex gap-4 mt-2 text-xs justify-center">
+      <span class="flex items-center gap-1"><span class="w-3 h-3 bg-emerald-400 rounded inline-block"></span>収入</span>
+      <span class="flex items-center gap-1"><span class="w-3 h-3 bg-red-400 rounded inline-block"></span>支出</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = "household-budget";
+let stored = JSON.parse(localStorage.getItem(KEY) || "{}");
+const now = new Date();
+let curYear = now.getFullYear();
+let curMonth = now.getMonth() + 1;
+
+const incFields = ["salary","bonus","side","other"];
+const expFields = ["rent","insurance","food","utility","transport","entertainment","savings","other"];
+
+function monthKey(y, m) { return `${y}-${String(m).padStart(2,"0")}`; }
+
+function displayMonth(y, m) {
+  return `${y}年${m}月`;
+}
+
+function fmt(n) { return "¥" + Math.abs(n).toLocaleString(); }
+
+function updateSummary() {
+  const inc = incFields.reduce((s, f) => s + (parseFloat(document.getElementById("inc-"+f).value)||0), 0);
+  const exp = expFields.reduce((s, f) => s + (parseFloat(document.getElementById("exp-"+f).value)||0), 0);
+  const bal = inc - exp;
+  document.getElementById("total-income").textContent = "¥" + inc.toLocaleString();
+  document.getElementById("total-expense").textContent = "¥" + exp.toLocaleString();
+  document.getElementById("balance-display").textContent = (bal >= 0 ? "+" : "-") + fmt(bal);
+  document.getElementById("balance-display").className = "text-3xl font-bold " + (bal >= 0 ? "text-emerald-600" : "text-red-500");
+  const pct = inc > 0 ? Math.min(inc / (inc + Math.abs(bal - inc)) * 100, 100) : 50;
+  document.getElementById("balance-bar").style.width = Math.max(5, Math.min(95, bal > 0 ? 50 + bal/inc*50 : 50)) + "%";
+  document.getElementById("balance-bar").className = "h-3 rounded-full transition-all duration-500 " + (bal >= 0 ? "bg-emerald-500" : "bg-red-400");
+  document.getElementById("balance-msg").textContent = bal >= 0 ? `今月は ${fmt(bal)} の黒字です！` : `今月は ${fmt(bal)} の赤字です`;
+}
+
+function saveMonth() {
+  const mk = monthKey(curYear, curMonth);
+  const inc = incFields.reduce((s,f) => s + (parseFloat(document.getElementById("inc-"+f).value)||0), 0);
+  const exp = expFields.reduce((s,f) => s + (parseFloat(document.getElementById("exp-"+f).value)||0), 0);
+  const detail = {};
+  incFields.forEach(f => detail["inc_"+f] = parseFloat(document.getElementById("inc-"+f).value)||0);
+  expFields.forEach(f => detail["exp_"+f] = parseFloat(document.getElementById("exp-"+f).value)||0);
+  stored[mk] = { inc, exp, detail };
+  localStorage.setItem(KEY, JSON.stringify(stored));
+  const msg = document.getElementById("save-msg");
+  msg.classList.remove("hidden");
+  setTimeout(() => msg.classList.add("hidden"), 2000);
+  renderChart();
+}
+
+function loadMonth() {
+  const mk = monthKey(curYear, curMonth);
+  document.getElementById("month-display").textContent = displayMonth(curYear, curMonth);
+  const d = stored[mk]?.detail || {};
+  incFields.forEach(f => document.getElementById("inc-"+f).value = d["inc_"+f] || "");
+  expFields.forEach(f => document.getElementById("exp-"+f).value = d["exp_"+f] || "");
+  updateSummary();
+}
+
+function prevMonth() { curMonth--; if (curMonth < 1) { curMonth = 12; curYear--; } loadMonth(); }
+function nextMonth() { curMonth++; if (curMonth > 12) { curMonth = 1; curYear++; } loadMonth(); }
+
+function renderChart() {
+  const months = [];
+  for (let i = 11; i >= 0; i--) {
+    let m = curMonth - i, y = curYear;
+    while (m < 1) { m += 12; y--; }
+    while (m > 12) { m -= 12; y++; }
+    months.push({ key: monthKey(y, m), label: `${m}月` });
+  }
+  const data = months.map(m => stored[m.key] || { inc: 0, exp: 0 });
+  const maxVal = Math.max(...data.map(d => Math.max(d.inc, d.exp)), 1);
+  const svg = document.getElementById("bar-chart");
+  const W = svg.getBoundingClientRect().width || 600;
+  const H = 180;
+  const barW = Math.max(8, (W / months.length) * 0.35);
+  const gap = W / months.length;
+  let html = "";
+  months.forEach((m, i) => {
+    const d = data[i];
+    const x = i * gap + gap * 0.15;
+    const incH = (d.inc / maxVal) * (H - 30);
+    const expH = (d.exp / maxVal) * (H - 30);
+    html += `<rect x="${x}" y="${H-20-incH}" width="${barW}" height="${incH}" fill="#34d399" rx="2" aria-label="${m.label}収入"/>`;
+    html += `<rect x="${x+barW+2}" y="${H-20-expH}" width="${barW}" height="${expH}" fill="#f87171" rx="2" aria-label="${m.label}支出"/>`;
+    html += `<text x="${x+barW}" y="${H-5}" text-anchor="middle" font-size="10" fill="#6b7280">${m.label}</text>`;
+  });
+  svg.setAttribute("height", H + 10);
+  svg.innerHTML = html;
+}
+
+// add event listeners
+[...incFields.map(f=>"inc-"+f), ...expFields.map(f=>"exp-"+f)].forEach(id => {
+  document.getElementById(id)?.addEventListener("input", updateSummary);
+});
+
+loadMonth();
+renderChart();
+</script>
+</body>
+</html>
